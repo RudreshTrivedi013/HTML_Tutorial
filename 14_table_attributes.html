@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic 14: Table Attributes (colspan, rowspan)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .attribute-table td, .attribute-table th {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Topic 14: Table Attributes (colspan &amp; rowspan)</h1>
+      <p>Merging columns and rows using colspan and rowspan attributes on cell elements.</p>
+    </header>
+
+
+    <div class="demo-box">
+      <div class="demo-title">Colspan &amp; Rowspan Demo</div>
+      <div class="demo-content">
+        <table class="attribute-table">
+          <tr>
+            <th>Time</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+          </tr>
+          <tr>
+            <td>09:00 AM</td>
+            <!-- Merging across 2 columns -->
+            <td colspan="2" style="background-color: rgba(56, 189, 248, 0.15);">Web Development Lab</td>
+            <td>Math</td>
+          </tr>
+          <tr>
+            <td>10:00 AM</td>
+            <td>English</td>
+            <!-- Merging down 2 rows -->
+            <td rowspan="2" style="background-color: rgba(16, 185, 129, 0.15);">Science Lab</td>
+            <td>History</td>
+          </tr>
+          <tr>
+            <td>11:00 AM</td>
+            <td>Study Hall</td>
+            <td>Art</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+
+    <div class="nav-links">
+      <a href="index.html">← Back to Index</a>
+      <a href="13_table_headers.html">← Previous Topic</a>
+      <a href="15_dropdowns_checkboxes_radios.html">Next Topic →</a>
+    </div>
+  </div>
+</body>
+</html>

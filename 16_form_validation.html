@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic 16: Form Validation Attributes</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 5px;
+      color: var(--primary-color);
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    /* Native validation visual feedback styling */
+    input:invalid {
+      border-color: var(--accent-color);
+    }
+    input:valid {
+      border-color: var(--success-color);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Topic 16: Form Validation Attributes</h1>
+      <p>Using native HTML validation attributes like required and pattern to validate input before submission.</p>
+    </header>
+
+
+    <div class="demo-box">
+      <div class="demo-title">Validation Demo Form</div>
+      <div class="demo-content">
+        <form onsubmit="event.preventDefault(); alert('Success! All inputs are valid.');">
+          <!-- Required field -->
+          <div class="form-group">
+            <label for="username">Username (Required):</label>
+            <input type="text" id="username" name="username" required placeholder="Type something...">
+          </div>
+
+          <!-- Pattern field -->
+          <div class="form-group">
+            <label for="zipcode">US Zip Code (Required + Must be exactly 5 digits):</label>
+            <!-- Pattern regex: \d{5} or [0-9]{5} -->
+            <input type="text" id="zipcode" name="zipcode" required pattern="[0-9]{5}" title="Please enter a 5-digit zip code (e.g., 90210)" placeholder="e.g. 90210">
+          </div>
+
+          <button type="submit">Submit Form</button>
+        </form>
+      </div>
+    </div>
+
+
+    <div class="nav-links">
+      <a href="index.html">← Back to Index</a>
+      <a href="15_dropdowns_checkboxes_radios.html">← Previous Topic</a>
+      <a href="17_semantic_tags.html">Next Topic →</a>
+    </div>
+  </div>
+</body>
+</html>

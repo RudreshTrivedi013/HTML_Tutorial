@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic 18: Embedding Audio</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .audio-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 15px;
+    }
+    audio {
+      width: 100%;
+      max-width: 400px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Topic 18: Embedding Audio</h1>
+      <p>Playing audio files directly in the browser using the &lt;audio&gt; element.</p>
+    </header>
+
+
+    <div class="demo-box">
+      <div class="demo-title">Audio Player Demo</div>
+      <div class="demo-content">
+        <div class="audio-container">
+          <label style="color: var(--primary-color); font-weight: 500;">Royalty-Free Audio Stream Sample:</label>
+          <!-- Using a standard test audio file -->
+          <audio controls>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="nav-links">
+      <a href="index.html">← Back to Index</a>
+      <a href="17_semantic_tags.html">← Previous Topic</a>
+      <a href="19_embedding_video.html">Next Topic →</a>
+    </div>
+  </div>
+</body>
+</html>

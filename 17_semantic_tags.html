@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic 17: Semantic Tags</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .semantic-grid {
+      display: grid;
+      gap: 15px;
+      padding: 10px;
+      border: 1px dashed var(--border-color);
+      border-radius: 8px;
+    }
+    .sem-header {
+      background-color: rgba(56, 189, 248, 0.15);
+      border: 1px solid var(--primary-color);
+      padding: 15px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .sem-section {
+      background-color: rgba(16, 185, 129, 0.1);
+      border: 1px solid var(--success-color);
+      padding: 15px;
+      border-radius: 6px;
+    }
+    .sem-article {
+      background-color: rgba(139, 92, 246, 0.1);
+      border: 1px solid #8b5cf6;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+    .sem-footer {
+      background-color: rgba(244, 63, 94, 0.1);
+      border: 1px solid var(--accent-color);
+      padding: 15px;
+      border-radius: 6px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Topic 17: Semantic Tags</h1>
+      <p>Organizing page structure using semantic layout containers: &lt;header&gt;, &lt;footer&gt;, &lt;article&gt;, and &lt;section&gt;.</p>
+    </header>
+
+
+    <div class="demo-box">
+      <div class="demo-title">Semantic Layout Simulation</div>
+      <div class="demo-content">
+        <div class="semantic-grid">
+          <!-- header tag simulated -->
+          <div class="sem-header">
+            <strong>&lt;header&gt;</strong>
+            <nav style="font-size: 0.9rem; margin-top: 5px;">Home | Blog | Contact</nav>
+          </div>
+
+          <!-- section tag simulated -->
+          <div class="sem-section">
+            <strong>&lt;section&gt; (Main Section)</strong>
+            <p style="margin: 5px 0 0 0; font-size: 0.9rem;">Holds related cards and articles.</p>
+
+            <!-- article tag simulated inside section -->
+            <div class="sem-article">
+              <strong>&lt;article&gt; (Blog Post Article)</strong>
+              <h4 style="margin: 5px 0; color: #fff;">Learning HTML Semantic Elements</h4>
+              <p style="margin: 0; font-size: 0.85rem;">Written by Antigravity. HTML semantics are easy to understand...</p>
+            </div>
+          </div>
+
+          <!-- footer tag simulated -->
+          <div class="sem-footer">
+            <strong>&lt;footer&gt;</strong>
+            <p style="margin: 5px 0 0 0; font-size: 0.85rem;">&copy; 2026 Tutorial. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="nav-links">
+      <a href="index.html">← Back to Index</a>
+      <a href="16_form_validation.html">← Previous Topic</a>
+      <a href="18_embedding_audio.html">Next Topic →</a>
+    </div>
+  </div>
+</body>
+</html>

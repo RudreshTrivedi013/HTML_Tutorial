@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic 20: Using &lt;iframe&gt; for Embedding Content</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .iframe-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    iframe {
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      margin-top: 15px;
+      background-color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Topic 20: Using &lt;iframe&gt; for Embedding Content</h1>
+      <p>Embedding a secondary document inside the current HTML page using the &lt;iframe&gt; tag.</p>
+    </header>
+
+
+    <div class="demo-box">
+      <div class="demo-title">Iframe Demo</div>
+      <div class="demo-content">
+        <div class="iframe-container">
+          <label style="color: var(--primary-color); font-weight: 500;">Embedding our own "Headings" page inside this page:</label>
+          <!-- Embed local file to avoid CORS blocks -->
+          <iframe src="05_headings.html" width="100%" height="300" title="Topic 5: Headings Embedded Frame"></iframe>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="nav-links">
+      <a href="index.html">← Back to Index</a>
+      <a href="19_embedding_video.html">← Previous Topic</a>
+      <a href="21_new_input_types.html">Next Topic →</a>
+    </div>
+  </div>
+</body>
+</html>

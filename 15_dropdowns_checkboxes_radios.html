@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic 15: Dropdowns, Checkboxes, and Radio Buttons</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 5px;
+      color: var(--primary-color);
+    }
+    .inline-label {
+      display: inline-block;
+      color: var(--text-primary);
+      margin-left: 5px;
+      margin-right: 15px;
+      font-weight: normal;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Topic 15: Dropdowns, Checkboxes, and Radio Buttons</h1>
+      <p>Demonstrating standard HTML form elements for user selections.</p>
+    </header>
+
+
+    <div class="demo-box">
+      <div class="demo-title">Form Controls Demo</div>
+      <div class="demo-content">
+        <form onsubmit="event.preventDefault(); alert('Form submitted!');">
+          <!-- Dropdown Select -->
+          <div class="form-group">
+            <label for="country">1. Select Country (Dropdown):</label>
+            <select id="country" name="country">
+              <option value="us">United States</option>
+              <option value="ca">Canada</option>
+              <option value="uk">United Kingdom</option>
+            </select>
+          </div>
+
+          <!-- Checkboxes -->
+          <div class="form-group">
+            <label>2. Choose Interests (Checkboxes - Multiple Choice):</label>
+            <input type="checkbox" id="coding" name="interests" value="coding">
+            <label for="coding" class="inline-label">Coding</label>
+
+            <input type="checkbox" id="design" name="interests" value="design">
+            <label for="design" class="inline-label">Design</label>
+
+            <input type="checkbox" id="gaming" name="interests" value="gaming">
+            <label for="gaming" class="inline-label">Gaming</label>
+          </div>
+
+          <!-- Radio Buttons -->
+          <div class="form-group">
+            <label>3. Select Subscription Plan (Radio Buttons - Single Choice):</label>
+            <input type="radio" id="free" name="plan" value="free" checked>
+            <label for="free" class="inline-label">Free Tier</label>
+
+            <input type="radio" id="premium" name="plan" value="premium">
+            <label for="premium" class="inline-label">Premium Tier</label>
+          </div>
+
+          <button type="submit">Submit Selection</button>
+        </form>
+      </div>
+    </div>
+
+
+    <div class="nav-links">
+      <a href="index.html">← Back to Index</a>
+      <a href="14_table_attributes.html">← Previous Topic</a>
+      <a href="16_form_validation.html">Next Topic →</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic 9: Adding Images</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .image-demo img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+    .image-container {
+      margin-bottom: 25px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Topic 9: Adding Images</h1>
+      <p>Embedding visual media using the empty/self-closing &lt;img&gt; tag with src and alt attributes.</p>
+    </header>
+
+
+    <div class="demo-box">
+      <div class="demo-title">Images Demonstration</div>
+      <div class="demo-content image-demo">
+        <div class="image-container">
+          <h4 style="margin-top: 0; color: var(--primary-color);">1. Standard Loaded Image:</h4>
+          <!-- References the copied sample image -->
+          <img src="sample_landscape.png" alt="A beautiful digital illustration of a sunset over mountains" width="400">
+        </div>
+
+        <div class="image-container">
+          <h4 style="color: var(--primary-color);">2. Broken Image Fallback (showing alt text):</h4>
+          <!-- Invalid src to trigger the broken image fallback -->
+          <img src="non_existent_file.jpg" alt="[Fallback Text: Illustration of a sunset over mountains]">
+        </div>
+      </div>
+    </div>
+
+
+    <div class="nav-links">
+      <a href="index.html">← Back to Index</a>
+      <a href="08_adding_links.html">← Previous Topic</a>
+      <a href="10_ordered_lists.html">Next Topic →</a>
+    </div>
+  </div>
+</body>
+</html>

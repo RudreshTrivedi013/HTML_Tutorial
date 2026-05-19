@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic 21: New Input Types (date, range, color)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .input-row {
+      margin-bottom: 25px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    label {
+      font-weight: 500;
+      color: var(--primary-color);
+    }
+    .value-display {
+      background-color: var(--code-bg);
+      border: 1px solid var(--border-color);
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Topic 21: New Input Types</h1>
+      <p>Demonstrating modern HTML5 input types: date, range, and color.</p>
+    </header>
+
+
+    <div class="demo-box">
+      <div class="demo-title">HTML5 Input Types Demo</div>
+      <div class="demo-content">
+        <!-- Date Input -->
+        <div class="input-row">
+          <div>
+            <label for="date-input">Select Date:</label><br>
+            <input type="date" id="date-input">
+          </div>
+          <div>
+            Selected Date:
+            <div id="date-val" class="value-display">None selected</div>
+          </div>
+        </div>
+
+        <!-- Range Input -->
+        <div class="input-row">
+          <div>
+            <label for="range-input">Select Range (0 to 100):</label><br>
+            <input type="range" id="range-input" min="0" max="100" value="50">
+          </div>
+          <div>
+            Current Value:
+            <div id="range-val" class="value-display">50</div>
+          </div>
+        </div>
+
+        <!-- Color Input -->
+        <div class="input-row">
+          <div>
+            <label for="color-input">Select Color:</label><br>
+            <input type="color" id="color-input" value="#38bdf8">
+          </div>
+          <div>
+            Color Value:
+            <div id="color-val" class="value-display" style="background-color: #38bdf8; color: #0f172a;">#38bdf8</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <script>
+      // Elements
+      const dateInput = document.getElementById('date-input');
+      const dateVal = document.getElementById('date-val');
+      const rangeInput = document.getElementById('range-input');
+      const rangeVal = document.getElementById('range-val');
+      const colorInput = document.getElementById('color-input');
+      const colorVal = document.getElementById('color-val');
+
+      // Listeners
+      dateInput.addEventListener('input', () => {
+        dateVal.textContent = dateInput.value || "None selected";
+      });
+
+      rangeInput.addEventListener('input', () => {
+        rangeVal.textContent = rangeInput.value;
+      });
+
+      colorInput.addEventListener('input', () => {
+        colorVal.textContent = colorInput.value;
+        colorVal.style.backgroundColor = colorInput.value;
+        
+        // Dynamic contrast for text color in display box
+        const hex = colorInput.value.replace('#', '');
+        const r = parseInt(hex.substr(0,2), 16);
+        const g = parseInt(hex.substr(2,2), 16);
+        const b = parseInt(hex.substr(4,2), 16);
+        const brightness = ((r*299)+(g*587)+(b*114))/1000;
+        colorVal.style.color = brightness > 128 ? '#0f172a' : '#ffffff';
+      });
+    </script>
+
+    <div class="nav-links">
+      <a href="20_using_iframe.html">← Previous Topic</a>
+      <a href="index.html">Back to Index Page →</a>
+      <!-- <a href="index.html">← Back to Index</a> -->
+    </div>
+  </div>
+</body>
+</html>

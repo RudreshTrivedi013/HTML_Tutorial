@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic 19: Embedding Video</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .video-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    video {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Topic 19: Embedding Video</h1>
+      <p>Playing video files directly in the browser using the &lt;video&gt; element.</p>
+    </header>
+
+
+    <div class="demo-box">
+      <div class="demo-title">Video Player Demo</div>
+      <div class="demo-content">
+        <div class="video-container">
+          <label style="color: var(--primary-color); font-weight: 500;">Sample Video Stream (Big Buck Bunny):</label>
+          <!-- Using standard Google Cloud test video stream -->
+          <video controls muted width="480">
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="nav-links">
+      <a href="index.html">← Back to Index</a>
+      <a href="18_embedding_audio.html">← Previous Topic</a>
+      <a href="20_using_iframe.html">Next Topic →</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic 8: Adding Links</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .demo-links a {
+      display: inline-block;
+      margin: 5px 15px 5px 0;
+      color: #60a5fa;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Topic 8: Adding Links</h1>
+      <p>Creating hyperlinks using the anchor tag &lt;a&gt; along with href and target attributes.</p>
+    </header>
+
+
+    <div class="demo-box">
+      <div class="demo-title">Links Demonstration</div>
+      <div class="demo-content demo-links">
+        <p>
+          <a href="05_headings.html" target="_self">Go to Headings Topic (Same Tab)</a>
+        </p>
+        <p>
+          <a href="https://www.wikipedia.org" target="_blank">Open Wikipedia (New Tab/Window)</a>
+        </p>
+        <p>
+          <a href="#page-footer">Jump to Page Footer (Anchor Link)</a>
+        </p>
+      </div>
+    </div>
+
+
+    <div style="height: 100px;"></div>
+    <div id="page-footer" class="highlight-box">
+      <strong>Footer Target:</strong> You successfully scrolled here via the page anchor link!
+    </div>
+
+    <div class="nav-links">
+      <a href="index.html">← Back to Index</a>
+      <a href="07_text_emphasis.html">← Previous Topic</a>
+      <a href="09_adding_images.html">Next Topic →</a>
+    </div>
+  </div>
+</body>
+</html>
