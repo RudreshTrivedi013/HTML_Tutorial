@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Topics Interactive Demonstration</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --sidebar-width: 280px;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: var(--bg-color);
+      overflow-x: hidden;
+    }
+
+    /* Layout */
+    .app-container {
+      display: flex;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: rgba(30, 41, 59, 0.95);
+      border-right: 1px solid var(--border-color);
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+    }
+
+    .sidebar-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .sidebar-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--primary-color);
+      border: none;
+      padding: 0;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex: 1;
+    }
+
+    .sidebar-item {
+      padding: 12px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .sidebar-item:hover, .sidebar-item.active {
+      background-color: rgba(56, 189, 248, 0.08);
+      color: var(--text-primary);
+      border-left: 4px solid var(--primary-color);
+      padding-left: 16px;
+    }
+
+    .main-content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      padding: 40px;
+      max-width: 1000px;
+      box-sizing: border-box;
+    }
+
+    /* Sandbox Container */
+    .sandbox-container {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 25px;
+      margin-top: 20px;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    }
+
+    .sandbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 15px;
+    }
+
+    .sandbox-header h3 {
+      margin: 0;
+      color: var(--primary-color);
+      font-size: 1.3rem;
+    }
+
+    /* Controls Panel */
+    .controls-panel {
+      background-color: rgba(0, 0, 0, 0.2);
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-group label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Preview Box */
+    .preview-box {
+      border: 2px dashed var(--border-color);
+      border-radius: 6px;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0.02);
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Hide unselected sandboxes */
+    .sandbox-section {
+      display: none;
+    }
+
+    .sandbox-section.active {
+      display: block;
+    }
+
+    /* CSS demo elements */
+    .demo-target {
+      padding: 20px;
+      background-color: var(--primary-color);
+      color: #0f172a;
+      font-weight: bold;
+      border-radius: 8px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    /* Box Model Demo */
+    .box-model-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #334155;
+      padding: 20px;
+      border-radius: 6px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .box-model-margin {
+      background-color: #b45309;
+      padding: 15px;
+      color: white;
+      font-size: 11px;
+      border-radius: 4px;
+      width: 80%;
+      text-align: center;
+    }
+
+    .box-model-border {
+      background-color: #047857;
+      padding: 15px;
+      color: white;
+      border-radius: 4px;
+    }
+
+    .box-model-padding {
+      background-color: #1d4ed8;
+      padding: 15px;
+      color: white;
+      border-radius: 4px;
+    }
+
+    .box-model-content {
+      background-color: #0f172a;
+      padding: 15px;
+      color: var(--primary-color);
+      border: 1px dashed var(--primary-color);
+      border-radius: 4px;
+    }
+
+    /* Selectors Demo */
+    .selector-item {
+      padding: 10px;
+      margin: 5px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    /* Flexbox & Grid */
+    .flex-preview, .grid-preview {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+    }
+
+    .grid-preview {
+      display: grid;
+    }
+
+    .flex-item, .grid-item {
+      background-color: var(--primary-color);
+      color: #0f172a;
+      padding: 15px;
+      font-weight: bold;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    /* Image filters */
+    .image-preview-target {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    /* Position Demo */
+    .position-container {
+      width: 100%;
+      height: 300px;
+      background-color: #1e293b;
+      position: relative;
+      overflow: auto;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Transition targets */
+    .transform-box {
+      width: 100px;
+      height: 100px;
+      background-color: var(--accent-color);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Animations target */
+    .animation-ball {
+      width: 50px;
+      height: 50px;
+      background-color: var(--primary-color);
+      border-radius: 50%;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-100px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.7; }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive simulator */
+    .responsive-wrapper {
+      width: 100%;
+      border: 2px dashed var(--primary-color);
+      padding: 10px;
+      transition: width 0.3s ease;
+      background: rgba(255,255,255,0.01);
+      border-radius: 6px;
+    }
+
+    .responsive-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .responsive-col {
+      flex: 1 1 200px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 15px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    /* Navigation helper */
+    .back-btn {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background-color 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Menu -->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <h2>CSS Topics Portal</h2>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item active" onclick="switchSandbox(1)">1. CSS Syntax Basics</li>
+        <li class="sidebar-item" onclick="switchSandbox(2)">2. Types of Selectors</li>
+        <li class="sidebar-item" onclick="switchSandbox(3)">3. Grouping & Combining</li>
+        <li class="sidebar-item" onclick="switchSandbox(4)">4. Block & Inline elements</li>
+        <li class="sidebar-item" onclick="switchSandbox(5)">5. Understanding Box Model</li>
+        <li class="sidebar-item" onclick="switchSandbox(6)">6. Font Properties</li>
+        <li class="sidebar-item" onclick="switchSandbox(7)">7. Text Alignment & Spacing</li>
+        <li class="sidebar-item" onclick="switchSandbox(8)">8. Display Modes</li>
+        <li class="sidebar-item" onclick="switchSandbox(9)">9. Positioning Concepts</li>
+        <li class="sidebar-item" onclick="switchSandbox(10)">10. Flexbox Layout</li>
+        <li class="sidebar-item" onclick="switchSandbox(11)">11. CSS Grid Layout</li>
+        <li class="sidebar-item" onclick="switchSandbox(12)">12. Media Queries</li>
+        <li class="sidebar-item" onclick="switchSandbox(13)">13. Image Styling & Filters</li>
+        <li class="sidebar-item" onclick="switchSandbox(14)">14. Relative Units</li>
+        <li class="sidebar-item" onclick="switchSandbox(15)">15. CSS Variables</li>
+        <li class="sidebar-item" onclick="switchSandbox(16)">16. Transitions & Transforms</li>
+        <li class="sidebar-item" onclick="switchSandbox(17)">17. Keyframe Animations</li>
+      </ul>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-content">
+      <a href="index.html" class="back-btn">← Back to Index</a>
+
+      <header>
+        <h1>CSS Interactive Sandbox</h1>
+        <p>Explore all 17 fundamental CSS concepts dynamically through visual outputs.</p>
+      </header>
+
+      <!-- Sandbox Wrapper -->
+      <div class="sandbox-container">
+
+        <!-- 1. CSS Syntax Basics -->
+        <section id="sandbox-1" class="sandbox-section active">
+          <div class="sandbox-header">
+            <h3>1. CSS Syntax Basics</h3>
+          </div>
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="syntax-color">Color Picker (Property: color)</label>
+              <input type="color" id="syntax-color" value="#0f172a" oninput="updateSyntaxDemo()">
+            </div>
+            <div class="control-group">
+              <label for="syntax-bg">Background (Property: background-color)</label>
+              <input type="color" id="syntax-bg" value="#38bdf8" oninput="updateSyntaxDemo()">
+            </div>
+            <div class="control-group">
+              <label for="syntax-radius">Border Radius (Property: border-radius)</label>
+              <input type="range" id="syntax-radius" min="0" max="50" value="8" oninput="updateSyntaxDemo()">
+            </div>
+          </div>
+          <div class="preview-box">
+            <div id="syntax-target" class="demo-target" style="background-color: #38bdf8; color: #0f172a; border-radius: 8px;">
+              selector { property: value; }
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Types of Selectors -->
+        <section id="sandbox-2" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>2. Types of Selectors: element, class, ID</h3>
+          </div>
+          <div class="controls-panel">
+            <button onclick="highlightSelector('element')">Target Element (div)</button>
+            <button onclick="highlightSelector('class')">Target Class (.highlight-item)</button>
+            <button onclick="highlightSelector('id')">Target ID (#special-item)</button>
+            <button onclick="clearSelectors()">Reset All</button>
+          </div>
+          <div class="preview-box" style="flex-direction: column; align-items: stretch; gap: 10px;">
+            <div class="selector-item selector-el">Simple element 1 (div)</div>
+            <div class="selector-item selector-el highlight-item">Element with class name (div.highlight-item)</div>
+            <div class="selector-item selector-el" id="special-item">Element with unique ID (div#special-item)</div>
+          </div>
+        </section>
+
+        <!-- 3. Grouping & Combining Selectors -->
+        <section id="sandbox-3" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>3. Grouping & Combining Selectors</h3>
+          </div>
+          <div class="controls-panel">
+            <button onclick="applyCombination('group')">Apply Grouping Selector (h4, p)</button>
+            <button onclick="applyCombination('descendant')">Apply Descendant Selector (.box span)</button>
+            <button onclick="applyCombination('child')">Apply Child Selector (.box > span)</button>
+            <button onclick="resetCombination()">Reset</button>
+          </div>
+          <div class="preview-box" id="combination-container" style="flex-direction: column; gap: 15px; align-items: flex-start; width: 100%;">
+            <div class="combo-box-wrapper" style="width: 100%; border: 1px solid var(--border-color); padding: 15px; border-radius: 6px;">
+              <h4 style="margin: 0; color: white;" class="combo-target-header">Grouped Target Header</h4>
+              <p style="margin: 5px 0 0 0;" class="combo-target-p">Grouped Target Paragraph</p>
+            </div>
+            <div class="box combo-box-wrapper" style="width: 100%; border: 1px solid var(--border-color); padding: 15px; border-radius: 6px;">
+              <strong style="color: var(--text-secondary);">Container (.box)</strong><br>
+              <span class="combo-span-direct">Direct child span (.box > span)</span><br>
+              <div style="padding-left: 15px; margin-top: 5px;">
+                <span class="combo-span-nested">Nested span inside div (.box div span)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Block level and Inline level elements -->
+        <section id="sandbox-4" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>4. Block level and Inline level elements</h3>
+          </div>
+          <div class="preview-box" style="flex-direction: column; gap: 20px; width: 100%; align-items: stretch;">
+            <div>
+              <label style="color: var(--primary-color); font-size: 0.8rem; font-weight: 600;">Block Elements (Take up full width):</label>
+              <div style="background-color: var(--card-bg); border: 2px solid var(--primary-color); padding: 10px; margin-top: 5px; text-align: center;">Block Div 1</div>
+              <div style="background-color: var(--card-bg); border: 2px solid var(--primary-color); padding: 10px; margin-top: 5px; text-align: center;">Block Div 2</div>
+            </div>
+            <div>
+              <label style="color: var(--accent-color); font-size: 0.8rem; font-weight: 600;">Inline Elements (Sit next to each other, wrap content):</label>
+              <div style="margin-top: 5px;">
+                <span style="background-color: var(--card-bg); border: 2px solid var(--accent-color); padding: 5px 10px;">Inline Span 1</span>
+                <span style="background-color: var(--card-bg); border: 2px solid var(--accent-color); padding: 5px 10px; margin-left: 5px;">Inline Span 2</span>
+                <span style="background-color: var(--card-bg); border: 2px solid var(--accent-color); padding: 5px 10px; margin-left: 5px;">Inline Span 3</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Box Model -->
+        <section id="sandbox-5" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>5. Box Model (Margin, Border, Padding, Content)</h3>
+          </div>
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="bm-margin">Margin</label>
+              <input type="range" id="bm-margin" min="0" max="30" value="15" oninput="updateBoxModel()">
+            </div>
+            <div class="control-group">
+              <label for="bm-border">Border</label>
+              <input type="range" id="bm-border" min="0" max="15" value="5" oninput="updateBoxModel()">
+            </div>
+            <div class="control-group">
+              <label for="bm-padding">Padding</label>
+              <input type="range" id="bm-padding" min="0" max="30" value="15" oninput="updateBoxModel()">
+            </div>
+          </div>
+          <div class="preview-box">
+            <div class="box-model-visual">
+              <div class="box-model-margin" id="vis-margin">
+                margin: <span id="lbl-margin">15</span>px
+                <div class="box-model-border" id="vis-border">
+                  border: <span id="lbl-border">5</span>px
+                  <div class="box-model-padding" id="vis-padding">
+                    padding: <span id="lbl-padding">15</span>px
+                    <div class="box-model-content">
+                      Content Box
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Font Properties -->
+        <section id="sandbox-6" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>6. Font properties: font-size, font-family, font-weight</h3>
+          </div>
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="font-size">Font Size</label>
+              <input type="range" id="font-size" min="14" max="40" value="20" oninput="updateFonts()">
+            </div>
+            <div class="control-group">
+              <label for="font-weight">Font Weight</label>
+              <select id="font-weight" onchange="updateFonts()">
+                <option value="400">400 (Regular)</option>
+                <option value="500">500 (Medium)</option>
+                <option value="600">600 (Semi-Bold)</option>
+                <option value="700" selected>700 (Bold)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="font-family">Font Family</label>
+              <select id="font-family" onchange="updateFonts()">
+                <option value="'Inter', sans-serif">Inter (Sans-Serif)</option>
+                <option value="'Fira Code', monospace">Fira Code (Monospace)</option>
+                <option value="Georgia, serif">Georgia (Serif)</option>
+              </select>
+            </div>
+          </div>
+          <div class="preview-box">
+            <div id="font-target" style="font-size: 20px; font-weight: 700; font-family: 'Inter', sans-serif; text-align: center; width: 100%;">
+              Typography Demonstration
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Text Alignment & Spacing -->
+        <section id="sandbox-7" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>7. Text alignment and spacing: text-align, line-height</h3>
+          </div>
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="text-align">Text Align</label>
+              <select id="text-align" onchange="updateTextSpacing()">
+                <option value="left">Left</option>
+                <option value="center" selected>Center</option>
+                <option value="right">Right</option>
+                <option value="justify">Justify</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="line-height">Line Height</label>
+              <input type="range" id="line-height" min="10" max="30" value="18" oninput="updateTextSpacing()">
+            </div>
+            <div class="control-group">
+              <label for="letter-spacing">Letter Spacing</label>
+              <input type="range" id="letter-spacing" min="0" max="10" value="0" oninput="updateTextSpacing()">
+            </div>
+          </div>
+          <div class="preview-box">
+            <p id="text-spacing-target" style="text-align: center; line-height: 1.8; letter-spacing: 0px; margin: 0; width: 100%;">
+              Cascading Style Sheets (CSS) is a style sheet language used for describing the presentation of a document written in a markup language such as HTML. CSS is a cornerstone technology of the World Wide Web.
+            </p>
+          </div>
+        </section>
+
+        <!-- 8. Display Modes -->
+        <section id="sandbox-8" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>8. Display modes: block, inline, inline-block</h3>
+          </div>
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="display-mode">Display Mode Option</label>
+              <select id="display-mode" onchange="updateDisplayMode()">
+                <option value="block">block</option>
+                <option value="inline">inline</option>
+                <option value="inline-block" selected>inline-block</option>
+              </select>
+            </div>
+          </div>
+          <div class="preview-box" style="flex-direction: column; align-items: stretch; gap: 10px;">
+            <div style="width: 100%; border: 1px dashed var(--border-color); padding: 15px; border-radius: 6px;">
+              <div class="disp-box" style="display: inline-block; background-color: var(--primary-color); color: #0f172a; padding: 15px; border: 1px solid white; font-weight: bold;">Box 1</div>
+              <div class="disp-box" style="display: inline-block; background-color: var(--accent-color); color: white; padding: 15px; border: 1px solid white; font-weight: bold;">Box 2</div>
+              <div class="disp-box" style="display: inline-block; background-color: var(--success-color); color: white; padding: 15px; border: 1px solid white; font-weight: bold;">Box 3</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. Positioning -->
+        <section id="sandbox-9" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>9. Positioning: static, relative, absolute, fixed, sticky</h3>
+          </div>
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="position-type">Position Type</label>
+              <select id="position-type" onchange="updatePositioning()">
+                <option value="static">static</option>
+                <option value="relative" selected>relative</option>
+                <option value="absolute">absolute</option>
+                <option value="sticky">sticky</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="position-top">Top Coordinate</label>
+              <input type="range" id="position-top" min="-50" max="100" value="20" oninput="updatePositioning()">
+            </div>
+            <div class="control-group">
+              <label for="position-left">Left Coordinate</label>
+              <input type="range" id="position-left" min="-50" max="150" value="20" oninput="updatePositioning()">
+            </div>
+          </div>
+          <div class="preview-box">
+            <div class="position-container">
+              <div style="padding: 10px; background-color: rgba(255,255,255,0.02); height: 100px;">Scrolling element placeholder content...</div>
+              <div id="position-target" style="position: relative; top: 20px; left: 20px; width: 120px; height: 50px; background-color: var(--accent-color); display: flex; align-items: center; justify-content: center; font-weight: bold; border-radius: 4px; z-index: 10;">
+                Target Element
+              </div>
+              <div style="padding: 10px; background-color: rgba(255,255,255,0.02); height: 300px;">Scroll down to test sticky behavior...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. Flexbox -->
+        <section id="sandbox-10" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>10. Flexbox Container & Items</h3>
+          </div>
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="flex-direction">flex-direction</label>
+              <select id="flex-direction" onchange="updateFlexbox()">
+                <option value="row" selected>row</option>
+                <option value="row-reverse">row-reverse</option>
+                <option value="column">column</option>
+                <option value="column-reverse">column-reverse</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="justify-content">justify-content</label>
+              <select id="justify-content" onchange="updateFlexbox()">
+                <option value="flex-start" selected>flex-start</option>
+                <option value="center">center</option>
+                <option value="flex-end">flex-end</option>
+                <option value="space-between">space-between</option>
+                <option value="space-around">space-around</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="align-items">align-items</label>
+              <select id="align-items" onchange="updateFlexbox()">
+                <option value="stretch" selected>stretch</option>
+                <option value="flex-start">flex-start</option>
+                <option value="center">center</option>
+                <option value="flex-end">flex-end</option>
+              </select>
+            </div>
+          </div>
+          <div class="preview-box">
+            <div id="flex-target" class="flex-preview" style="min-height: 180px; width: 100%; border: 1px solid var(--border-color); border-radius: 6px; padding: 10px;">
+              <div class="flex-item">Item 1</div>
+              <div class="flex-item" style="padding-top: 30px;">Item 2</div>
+              <div class="flex-item">Item 3</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. CSS Grid -->
+        <section id="sandbox-11" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>11. CSS Grid Layout</h3>
+          </div>
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="grid-cols">Grid Columns Layout</label>
+              <select id="grid-cols" onchange="updateGrid()">
+                <option value="repeat(2, 1fr)">2 Columns (1fr 1fr)</option>
+                <option value="repeat(3, 1fr)" selected>3 Columns (1fr 1fr 1fr)</option>
+                <option value="1fr 2fr 1fr">Custom (1fr 2fr 1fr)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="grid-gap">Grid Gap</label>
+              <input type="range" id="grid-gap" min="0" max="30" value="10" oninput="updateGrid()">
+            </div>
+          </div>
+          <div class="preview-box">
+            <div id="grid-target" class="grid-preview" style="width: 100%; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+              <div class="grid-item">Grid Cell 1</div>
+              <div class="grid-item">Grid Cell 2</div>
+              <div class="grid-item">Grid Cell 3</div>
+              <div class="grid-item">Grid Cell 4</div>
+              <div class="grid-item">Grid Cell 5</div>
+              <div class="grid-item">Grid Cell 6</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. Media Queries -->
+        <section id="sandbox-12" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>12. Media queries for responsive design</h3>
+          </div>
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="viewport-slider">Simulate Viewport Width (Resize Container)</label>
+              <input type="range" id="viewport-slider" min="300" max="750" value="700" oninput="updateViewportSim()">
+            </div>
+          </div>
+          <div class="preview-box">
+            <div id="viewport-sim" class="responsive-wrapper" style="width: 700px;">
+              <div class="responsive-grid">
+                <div class="responsive-col" id="col-1">Column A</div>
+                <div class="responsive-col" id="col-2">Column B</div>
+                <div class="responsive-col" id="col-3">Column C</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13. Image Styling, Filters & Object-fit (Landscape Sunset Integration) -->
+        <section id="sandbox-13" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>13. Image Styling, Filters, Shapes, object-fit</h3>
+          </div>
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="img-filter">CSS Image Filter</label>
+              <select id="img-filter" onchange="updateImageDemo()">
+                <option value="none" selected>none</option>
+                <option value="grayscale(100%)">grayscale(100%)</option>
+                <option value="sepia(100%)">sepia(100%)</option>
+                <option value="blur(4px)">blur(4px)</option>
+                <option value="brightness(1.5)">brightness(1.5)</option>
+                <option value="contrast(1.5)">contrast(1.5)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="img-shape">Image Shape (border-radius)</label>
+              <select id="img-shape" onchange="updateImageDemo()">
+                <option value="6px" selected>Rounded Rectangle (6px)</option>
+                <option value="20px">Very Rounded (20px)</option>
+                <option value="50%">Circle (50%)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="img-object-fit">object-fit (Resized Box)</label>
+              <select id="img-object-fit" onchange="updateImageDemo()">
+                <option value="fill">fill</option>
+                <option value="contain">contain</option>
+                <option value="cover" selected>cover</option>
+                <option value="scale-down">scale-down</option>
+              </select>
+            </div>
+          </div>
+          <div class="preview-box">
+            <!-- Embedding generated asset sample_landscape.png inside styling sandbox -->
+            <div style="width: 250px; height: 250px; border: 3px solid var(--primary-color); display: flex; align-items: stretch; justify-content: stretch; overflow: hidden; border-radius: 6px;">
+              <img src="sample_landscape.png" id="image-target" class="image-preview-target" style="width: 100%; height: 100%; object-fit: cover;" alt="Generated Landscape sunset mockup">
+            </div>
+          </div>
+        </section>
+
+        <!-- 14. Using relative units -->
+        <section id="sandbox-14" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>14. Using relative units: %, em, rem, vh, vw</h3>
+          </div>
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="rem-base">Set Base Root Font Size (rem reference)</label>
+              <input type="range" id="rem-base" min="10" max="24" value="16" oninput="updateRelativeUnits()">
+            </div>
+          </div>
+          <div class="preview-box" style="flex-direction: column; gap: 15px; align-items: stretch; width: 100%;">
+            <div style="background-color: var(--card-bg); border: 1px solid var(--border-color); padding: 15px; border-radius: 6px;">
+              <div id="unit-rem" style="font-size: 1.5rem; color: var(--primary-color); margin-bottom: 5px;">Sized with 1.5rem (<span id="rem-px-val">24</span>px)</div>
+              <div id="unit-em" style="font-size: 1.25em; color: var(--accent-color);">Sized with 1.25em (relative to parent container)</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 15. CSS variables -->
+        <section id="sandbox-15" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>15. CSS variables</h3>
+          </div>
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="var-primary">Dynamic Variable (--primary-color)</label>
+              <input type="color" id="var-primary" value="#38bdf8" oninput="updateCssVariables()">
+            </div>
+            <div class="control-group">
+              <label for="var-accent">Dynamic Variable (--accent-color)</label>
+              <input type="color" id="var-accent" value="#f43f5e" oninput="updateCssVariables()">
+            </div>
+          </div>
+          <div class="preview-box" style="flex-direction: column; gap: 10px;">
+            <div id="var-box-1" style="background-color: var(--primary-color); color: #0f172a; padding: 15px; font-weight: bold; border-radius: 6px; width: 250px; text-align: center; transition: background-color 0.2s;">
+              Using var(--primary-color)
+            </div>
+            <div id="var-box-2" style="background-color: var(--accent-color); color: white; padding: 15px; font-weight: bold; border-radius: 6px; width: 250px; text-align: center; transition: background-color 0.2s;">
+              Using var(--accent-color)
+            </div>
+          </div>
+        </section>
+
+        <!-- 16. CSS transitions and transforms -->
+        <section id="sandbox-16" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>16. CSS transitions and transforms</h3>
+          </div>
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="tf-scale">Scale Transform</label>
+              <input type="range" id="tf-scale" min="5" max="20" value="10" oninput="updateTransforms()">
+            </div>
+            <div class="control-group">
+              <label for="tf-rotate">Rotate Transform (degrees)</label>
+              <input type="range" id="tf-rotate" min="-180" max="180" value="0" oninput="updateTransforms()">
+            </div>
+            <div class="control-group">
+              <label for="tf-translate">Translate Y (px)</label>
+              <input type="range" id="tf-translate" min="-50" max="50" value="0" oninput="updateTransforms()">
+            </div>
+          </div>
+          <div class="preview-box">
+            <div id="transform-target" class="transform-box" style="transform: scale(1) rotate(0deg) translateY(0px); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);">
+              Hover/Slide
+            </div>
+          </div>
+        </section>
+
+        <!-- 17. Keyframe animations -->
+        <section id="sandbox-17" class="sandbox-section">
+          <div class="sandbox-header">
+            <h3>17. Keyframe animations: @keyframes</h3>
+          </div>
+          <div class="controls-panel">
+            <div class="control-group">
+              <label for="anim-type">Select Keyframe Animation</label>
+              <select id="anim-type" onchange="updateAnimations()">
+                <option value="bounce" selected>bounce (@keyframes bounce)</option>
+                <option value="pulse">pulse (@keyframes pulse)</option>
+                <option value="spin">spin (@keyframes spin)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="anim-duration">Animation Duration (Speed)</label>
+              <input type="range" id="anim-duration" min="5" max="30" value="15" oninput="updateAnimations()">
+            </div>
+          </div>
+          <div class="preview-box" style="height: 250px;">
+            <div id="animation-target" class="animation-ball" style="animation: bounce 1.5s infinite ease-in-out;"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Tab switching
+    function switchSandbox(index) {
+      document.querySelectorAll('.sidebar-item').forEach((item, i) => {
+        if (i === index - 1) {
+          item.classList.add('active');
+        } else {
+          item.classList.remove('active');
+        }
+      });
+
+      document.querySelectorAll('.sandbox-section').forEach((sec, i) => {
+        if (i === index - 1) {
+          sec.classList.add('active');
+        } else {
+          sec.classList.remove('active');
+        }
+      });
+    }
+
+    // 1. Syntax Basics
+    function updateSyntaxDemo() {
+      const color = document.getElementById('syntax-color').value;
+      const bg = document.getElementById('syntax-bg').value;
+      const radius = document.getElementById('syntax-radius').value;
+      const target = document.getElementById('syntax-target');
+      
+      target.style.color = color;
+      target.style.backgroundColor = bg;
+      target.style.borderRadius = radius + 'px';
+    }
+
+    // 2. Selectors Highlight
+    function highlightSelector(type) {
+      clearSelectors();
+      if (type === 'element') {
+        document.querySelectorAll('.selector-el').forEach(el => {
+          el.style.backgroundColor = 'rgba(56, 189, 248, 0.2)';
+          el.style.border = '1px solid var(--primary-color)';
+        });
+      } else if (type === 'class') {
+        document.querySelectorAll('.highlight-item').forEach(el => {
+          el.style.backgroundColor = 'rgba(244, 63, 94, 0.2)';
+          el.style.border = '1px solid var(--accent-color)';
+        });
+      } else if (type === 'id') {
+        const el = document.getElementById('special-item');
+        el.style.backgroundColor = 'rgba(16, 185, 129, 0.2)';
+        el.style.border = '1px solid var(--success-color)';
+      }
+    }
+
+    function clearSelectors() {
+      document.querySelectorAll('.selector-el').forEach(el => {
+        el.style.backgroundColor = '';
+        el.style.border = '';
+      });
+    }
+
+    // 3. Combinations
+    function applyCombination(type) {
+      resetCombination();
+      if (type === 'group') {
+        document.querySelector('.combo-target-header').style.color = 'var(--accent-color)';
+        document.querySelector('.combo-target-p').style.color = 'var(--accent-color)';
+      } else if (type === 'descendant') {
+        document.querySelectorAll('.box span').forEach(el => {
+          el.style.backgroundColor = 'rgba(56, 189, 248, 0.2)';
+          el.style.border = '1px dashed var(--primary-color)';
+          el.style.padding = '2px 5px';
+        });
+      } else if (type === 'child') {
+        document.querySelectorAll('.combo-span-direct').forEach(el => {
+          el.style.backgroundColor = 'rgba(244, 63, 94, 0.2)';
+          el.style.border = '1px dashed var(--accent-color)';
+          el.style.padding = '2px 5px';
+        });
+      }
+    }
+
+    function resetCombination() {
+      document.querySelector('.combo-target-header').style.color = '';
+      document.querySelector('.combo-target-p').style.color = '';
+      document.querySelectorAll('.box span').forEach(el => {
+        el.style.backgroundColor = '';
+        el.style.border = '';
+        el.style.padding = '';
+      });
+    }
+
+    // 5. Box Model
+    function updateBoxModel() {
+      const margin = document.getElementById('bm-margin').value;
+      const border = document.getElementById('bm-border').value;
+      const padding = document.getElementById('bm-padding').value;
+
+      document.getElementById('lbl-margin').innerText = margin;
+      document.getElementById('lbl-border').innerText = border;
+      document.getElementById('lbl-padding').innerText = padding;
+
+      const visMargin = document.getElementById('vis-margin');
+      const visBorder = document.getElementById('vis-border');
+      const visPadding = document.getElementById('vis-padding');
+
+      visMargin.style.padding = margin + 'px';
+      visBorder.style.padding = border + 'px';
+      visPadding.style.padding = padding + 'px';
+    }
+
+    // 6. Fonts
+    function updateFonts() {
+      const size = document.getElementById('font-size').value;
+      const weight = document.getElementById('font-weight').value;
+      const family = document.getElementById('font-family').value;
+      const target = document.getElementById('font-target');
+
+      target.style.fontSize = size + 'px';
+      target.style.fontWeight = weight;
+      target.style.fontFamily = family;
+    }
+
+    // 7. Text spacing
+    function updateTextSpacing() {
+      const align = document.getElementById('text-align').value;
+      const height = document.getElementById('line-height').value;
+      const spacing = document.getElementById('letter-spacing').value;
+      const target = document.getElementById('text-spacing-target');
+
+      target.style.textAlign = align;
+      target.style.lineHeight = (height / 10);
+      target.style.letterSpacing = spacing + 'px';
+    }
+
+    // 8. Display Modes
+    function updateDisplayMode() {
+      const mode = document.getElementById('display-mode').value;
+      document.querySelectorAll('.disp-box').forEach(el => {
+        el.style.display = mode;
+      });
+    }
+
+    // 9. Positioning
+    function updatePositioning() {
+      const type = document.getElementById('position-type').value;
+      const top = document.getElementById('position-top').value;
+      const left = document.getElementById('position-left').value;
+      const target = document.getElementById('position-target');
+
+      target.style.position = type;
+      target.style.top = top + 'px';
+      target.style.left = left + 'px';
+    }
+
+    // 10. Flexbox
+    function updateFlexbox() {
+      const direction = document.getElementById('flex-direction').value;
+      const justify = document.getElementById('justify-content').value;
+      const align = document.getElementById('align-items').value;
+      const target = document.getElementById('flex-target');
+
+      target.style.flexDirection = direction;
+      target.style.justifyContent = justify;
+      target.style.alignItems = align;
+    }
+
+    // 11. Grid
+    function updateGrid() {
+      const cols = document.getElementById('grid-cols').value;
+      const gap = document.getElementById('grid-gap').value;
+      const target = document.getElementById('grid-target');
+
+      target.style.gridTemplateColumns = cols;
+      target.style.gap = gap + 'px';
+    }
+
+    // 12. Viewport simulator
+    function updateViewportSim() {
+      const width = document.getElementById('viewport-slider').value;
+      const sim = document.getElementById('viewport-sim');
+      sim.style.width = width + 'px';
+
+      const col1 = document.getElementById('col-1');
+      const col2 = document.getElementById('col-2');
+      const col3 = document.getElementById('col-3');
+
+      // Emulate mobile layout behavior
+      if (width < 500) {
+        sim.querySelector('.responsive-grid').style.flexDirection = 'column';
+        col1.style.backgroundColor = 'var(--accent-color)';
+      } else {
+        sim.querySelector('.responsive-grid').style.flexDirection = 'row';
+        col1.style.backgroundColor = '';
+      }
+    }
+
+    // 13. Image Styling & Filters
+    function updateImageDemo() {
+      const filter = document.getElementById('img-filter').value;
+      const shape = document.getElementById('img-shape').value;
+      const objectFit = document.getElementById('img-object-fit').value;
+      const img = document.getElementById('image-target');
+
+      img.style.filter = filter;
+      img.style.borderRadius = shape;
+      img.style.objectFit = objectFit;
+    }
+
+    // 14. Relative units
+    function updateRelativeUnits() {
+      const base = document.getElementById('rem-base').value;
+      document.documentElement.style.fontSize = base + 'px';
+      document.getElementById('rem-px-val').innerText = (base * 1.5);
+    }
+
+    // 15. CSS Variables
+    function updateCssVariables() {
+      const primary = document.getElementById('var-primary').value;
+      const accent = document.getElementById('var-accent').value;
+      
+      document.documentElement.style.setProperty('--primary-color', primary);
+      document.documentElement.style.setProperty('--accent-color', accent);
+    }
+
+    // 16. Transitions & Transforms
+    function updateTransforms() {
+      const scale = document.getElementById('tf-scale').value / 10;
+      const rotate = document.getElementById('tf-rotate').value;
+      const translate = document.getElementById('tf-translate').value;
+      const target = document.getElementById('transform-target');
+
+      target.style.transform = `scale(${scale}) rotate(${rotate}deg) translateY(${translate}px)`;
+    }
+
+    // 17. Keyframe animations
+    function updateAnimations() {
+      const type = document.getElementById('anim-type').value;
+      const duration = document.getElementById('anim-duration').value / 10;
+      const target = document.getElementById('animation-target');
+
+      target.style.animationName = type;
+      target.style.animationDuration = duration + 's';
+    }
+
+    // Set initial custom values on startup
+    window.onload = function() {
+      updateBoxModel();
+    }
+  </script>
+</body>
+</html>
